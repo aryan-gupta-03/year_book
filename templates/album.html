@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Class of 2025 Album</title>
+    <style>
+        .student { display: inline-block; margin: 16px; text-align: center; width: 180px; }
+        img { width: 150px; height: 180px; object-fit: cover; }
+        .quote { margin-top: 8px; font-style: italic; color: #666; }
+    </style>
+</head>
+<body>
+    <h1>Class of 2025 Album</h1>
+    <a href="{{ url_for('update') }}">Update Your Photo/Quote</a>
+    <div>
+        {% for s in students %}
+        <div class="student">
+            <img src="{{ url_for('static', filename=s['ImagePath']) if s['ImagePath'] else url_for('static', filename='images/default.jpg') }}">
+            <div><strong>{{ s['Name'] }}</strong></div>
+            <div>{{ s['USN'] }}</div>
+            <div class="quote">{% if s['Quote'] %}"{{ s['Quote'] }}"{% endif %}</div>
+        </div>
+        {% endfor %}
+    </div>
+    <hr>
+    <h2>Group Photo - Class of 2025</h2>
+    <!-- Replace the filename below with your real group photo -->
+    <img src="{{ url_for('static', filename='images/group_photo.jpg') }}" width="600">
+</body>
+</html>

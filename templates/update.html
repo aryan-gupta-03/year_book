@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Photo/Quote</title>
+</head>
+<body>
+    <h1>Update Your Photo or Quote</h1>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul>
+        {% for category, message in messages %}
+          <li style="color: {% if category == 'success' %}green{% else %}red{% endif %};">{{ message }}</li>
+        {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+    <form method="POST" enctype="multipart/form-data">
+        <label for="usn">Your USN:</label>
+        <select name="usn" required>
+            {% for u in usns %}
+                <option value="{{ u }}">{{ u }}</option>
+            {% endfor %}
+        </select><br><br>
+        <label for="quote">Quote (optional):</label><br>
+        <input type="text" name="quote" maxlength="200"><br><br>
+        <label for="photo">Upload Photo (optional):</label><br>
+        <input type="file" name="photo" accept="image/*"><br><br>
+        <button type="submit">Submit</button>
+    </form>
+    <a href="{{ url_for('album') }}">Back to Album</a>
+</body>
+</html>
