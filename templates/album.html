@@ -3,6 +3,9 @@
 
 <head>
     <title>Class of 2025 - Year Book</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@400;700&display=swap"
+        rel="stylesheet">
     <style>
         @media print {
             .no-print {
@@ -25,163 +28,282 @@
         }
 
         body {
-            font-family: 'Georgia', serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
             min-height: 100vh;
             padding: 20px;
+            color: #2c3e50;
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
             background: white;
-            border-radius: 15px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
             overflow: hidden;
+            position: relative;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
         }
 
         .header {
             background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
             color: white;
             text-align: center;
-            padding: 40px 20px;
+            padding: 60px 20px;
             position: relative;
+            overflow: hidden;
         }
 
         .header::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="1.5" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="80" r="1" fill="rgba(255,255,255,0.1)"/></svg>');
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="0.8" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="80" r="0.6" fill="rgba(255,255,255,0.1)"/><circle cx="60" cy="10" r="0.4" fill="rgba(255,255,255,0.1)"/><circle cx="10" cy="60" r="0.7" fill="rgba(255,255,255,0.1)"/></svg>');
             opacity: 0.3;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
         }
 
         .header h1 {
-            font-size: 3.5em;
-            font-weight: 300;
-            margin-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5em;
+            font-weight: 900;
+            margin-bottom: 15px;
             position: relative;
             z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            letter-spacing: 2px;
         }
 
         .header .subtitle {
-            font-size: 1.2em;
-            opacity: 0.9;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8em;
+            opacity: 0.95;
             position: relative;
             z-index: 1;
+            margin-bottom: 10px;
+        }
+
+        .header .year {
+            font-size: 1.2em;
+            opacity: 0.8;
+            position: relative;
+            z-index: 1;
+            font-weight: 300;
         }
 
         .stats {
-            background: #f8f9fa;
-            padding: 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 25px;
             text-align: center;
             border-bottom: 1px solid #e9ecef;
+            position: relative;
+        }
+
+        .stats::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
         }
 
         .stats span {
             display: inline-block;
-            margin: 0 20px;
+            margin: 0 25px;
             font-size: 1.1em;
             color: #495057;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .stats span::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: #667eea;
+            transition: width 0.3s ease;
+        }
+
+        .stats span:hover::before {
+            width: 100%;
         }
 
         .page {
-            padding: 40px;
-            min-height: 800px;
+            padding: 50px;
+            min-height: 900px;
+            background: linear-gradient(135deg, #fafbfc 0%, #f8f9fa 100%);
         }
 
         .students-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 30px;
-            margin-bottom: 40px;
+            gap: 35px;
+            margin-bottom: 50px;
         }
 
         .student {
             text-align: center;
             background: white;
-            border-radius: 15px;
-            padding: 20px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            border: 1px solid #e9ecef;
+            border-radius: 20px;
+            padding: 25px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid #f1f3f4;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .student::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
         }
 
         .student:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .student:hover::before {
+            transform: scaleX(1);
         }
 
         .student img {
-            width: 120px;
-            height: 150px;
+            width: 140px;
+            height: 170px;
             object-fit: cover;
-            border-radius: 10px;
-            margin-bottom: 15px;
-            border: 3px solid #e9ecef;
-            transition: border-color 0.3s ease;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 4px solid #f8f9fa;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
         }
 
         .student:hover img {
             border-color: #667eea;
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
         }
 
         .student-name {
-            font-weight: bold;
-            font-size: 1.1em;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.2em;
             color: #2c3e50;
-            margin-bottom: 5px;
+            margin-bottom: 8px;
             line-height: 1.3;
-        }
-
-        .student-usn {
-            font-size: 0.9em;
-            color: #6c757d;
-            margin-bottom: 10px;
-        }
-
-        .student-quote {
-            font-style: italic;
-            color: #495057;
-            font-size: 0.9em;
-            line-height: 1.4;
-            min-height: 40px;
+            min-height: 2.6em;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
+        .student-usn {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95em;
+            color: #667eea;
+            margin-bottom: 15px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .student-quote {
+            font-family: 'Dancing Script', cursive;
+            color: #6c757d;
+            font-size: 1em;
+            line-height: 1.5;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 10px;
+            border-left: 3px solid #667eea;
+            position: relative;
+        }
+
+        .student-quote::before {
+            content: '"';
+            position: absolute;
+            top: 5px;
+            left: 8px;
+            font-size: 1.5em;
+            color: #667eea;
+            font-family: 'Playfair Display', serif;
+        }
+
         .pagination {
             text-align: center;
-            margin-top: 40px;
-            padding: 20px;
-            background: #f8f9fa;
-            border-radius: 10px;
+            margin-top: 50px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
         }
 
         .pagination a,
         .pagination span {
             display: inline-block;
-            padding: 10px 15px;
-            margin: 0 5px;
+            padding: 12px 18px;
+            margin: 0 6px;
             text-decoration: none;
             color: #495057;
-            border-radius: 5px;
+            border-radius: 8px;
             transition: all 0.3s ease;
+            font-weight: 500;
+            min-width: 45px;
         }
 
         .pagination a:hover {
-            background: #667eea;
+            background: linear-gradient(135deg, #667eea, #764ba2);
             color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
         }
 
         .pagination .current {
-            background: #667eea;
+            background: linear-gradient(135deg, #667eea, #764ba2);
             color: white;
-            font-weight: bold;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
         }
 
         .pagination .disabled {
@@ -191,61 +313,119 @@
 
         .actions {
             text-align: center;
-            padding: 20px;
-            background: #f8f9fa;
+            padding: 30px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
             border-top: 1px solid #e9ecef;
         }
 
         .btn {
             display: inline-block;
-            padding: 12px 25px;
-            margin: 0 10px;
-            background: #667eea;
+            padding: 15px 30px;
+            margin: 0 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
             color: white;
             text-decoration: none;
-            border-radius: 25px;
+            border-radius: 30px;
             transition: all 0.3s ease;
-            font-weight: 500;
+            font-weight: 600;
+            font-size: 1.1em;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
         }
 
         .btn:hover {
-            background: #5a6fd8;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.5);
         }
 
         .btn-secondary {
-            background: #6c757d;
+            background: linear-gradient(135deg, #6c757d, #495057);
         }
 
         .btn-secondary:hover {
-            background: #5a6268;
+            box-shadow: 0 10px 25px rgba(108, 117, 125, 0.5);
         }
 
         .group-photo-section {
             text-align: center;
-            padding: 40px;
+            padding: 60px 40px;
             background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-            margin-top: 40px;
-            border-radius: 15px;
+            margin-top: 50px;
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .group-photo-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
         }
 
         .group-photo-section h2 {
+            font-family: 'Playfair Display', serif;
             color: #2c3e50;
-            margin-bottom: 20px;
-            font-size: 2em;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            font-weight: 700;
         }
 
         .group-photo-section img {
             max-width: 100%;
             height: auto;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
         }
 
-        @media (max-width: 768px) {
+        .group-photo-section img:hover {
+            transform: scale(1.02);
+        }
+
+        @media (max-width: 1200px) {
+            .students-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 25px;
+            }
+        }
+
+        @media (max-width: 900px) {
             .students-grid {
                 grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .header h1 {
+                font-size: 3.5em;
+            }
+
+            .page {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .students-grid {
+                grid-template-columns: 1fr;
                 gap: 20px;
             }
 
@@ -253,8 +433,9 @@
                 font-size: 2.5em;
             }
 
-            .page {
-                padding: 20px;
+            .stats span {
+                display: block;
+                margin: 10px 0;
             }
         }
     </style>
@@ -265,6 +446,7 @@
         <div class="header">
             <h1>Class of 2025</h1>
             <div class="subtitle">Year Book</div>
+            <div class="year">Graduation Year</div>
         </div>
 
         <div class="stats">
@@ -278,11 +460,18 @@
                 {% for student in students %}
                 <div class="student">
                     <img src="{{ url_for('static', filename=student['ImagePath']) }}" alt="{{ student['Name'] }}"
-                        onerror="this.src='{{ url_for('static', filename='images/default.jpg') }}'">
-                    <div class="student-name">{{ student['Name'] }}</div>
+                        onerror="this.src='{{ url_for('static', filename='images/default.jpg') }}';">
+                    <div class="student-name">
+                        {% set name_parts = student['Name'].split() %}
+                        {% if name_parts|length > 2 %}
+                        {{ name_parts[0] }} {{ name_parts[1][0] }}. {{ name_parts[2:]|join(' ') }}
+                        {% else %}
+                        {{ student['Name'] }}
+                        {% endif %}
+                    </div>
                     <div class="student-usn">{{ student['USN'] }}</div>
                     <div class="student-quote">
-                        {% if student['Quote'] %}"{{ student['Quote'] }}"{% else %}&nbsp;{% endif %}
+                        {% if student['Quote'] %}{{ student['Quote'] }}{% else %}&nbsp;{% endif %}
                     </div>
                 </div>
                 {% endfor %}
@@ -291,9 +480,9 @@
             {% if total_pages > 1 %}
             <div class="pagination">
                 {% if current_page > 1 %}
-                <a href="{{ url_for('album', page=current_page-1) }}">&laquo; Previous</a>
+                <a href="{{ url_for('album', page=current_page-1) }}">&laquo; Prev</a>
                 {% else %}
-                <span class="disabled">&laquo; Previous</span>
+                <span class="disabled">&laquo; Prev</span>
                 {% endif %}
 
                 {% for page_num in range(1, total_pages + 1) %}
@@ -320,7 +509,7 @@
         </div>
 
         <div class="actions no-print">
-            <a href="{{ url_for('update') }}" class="btn">Update Your Photo/Quote</a>
+            <a href="{{ url_for('update') }}" class="btn">Update Your Profile</a>
             <a href="javascript:window.print()" class="btn btn-secondary">Print Year Book</a>
         </div>
     </div>

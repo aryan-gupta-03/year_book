@@ -31,7 +31,12 @@ def album():
     # Filter out students without photos or with empty ImagePath
     students_with_photos = []
     for student in df.to_dict(orient='records'):
-        if student.get('ImagePath') and student['ImagePath'].strip() and student['ImagePath'] != 'nan':
+        image_path = student.get('ImagePath')
+        # Check if ImagePath exists, is not NaN, and is not empty
+        if (image_path and 
+            str(image_path) != 'nan' and 
+            str(image_path).strip() and 
+            str(image_path) != 'None'):
             students_with_photos.append(student)
     
     # Pagination: 12 students per page (3 rows x 4 columns)
