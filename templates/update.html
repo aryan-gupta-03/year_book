@@ -1,32 +1,206 @@
 <!DOCTYPE html>
 <html>
+
 <head>
-    <title>Update Photo/Quote</title>
+  <title>Update Photo/Quote - Class of 2025</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    .header h1 {
+      font-size: 2.5em;
+      font-weight: 300;
+      margin-bottom: 10px;
+    }
+
+    .header .subtitle {
+      font-size: 1.1em;
+      opacity: 0.9;
+    }
+
+    .content {
+      padding: 40px;
+    }
+
+    .flash-messages {
+      margin-bottom: 30px;
+    }
+
+    .flash-messages ul {
+      list-style: none;
+    }
+
+    .flash-messages li {
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+
+    .flash-messages li[style*="green"] {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .flash-messages li[style*="red"] {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #2c3e50;
+      font-size: 1.1em;
+    }
+
+    .form-group select,
+    .form-group input[type="text"],
+    .form-group input[type="file"] {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #e9ecef;
+      border-radius: 8px;
+      font-size: 1em;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-group select:focus,
+    .form-group input[type="text"]:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .form-group input[type="file"] {
+      padding: 10px;
+      background: #f8f9fa;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 30px;
+      background: #667eea;
+      color: white;
+      text-decoration: none;
+      border: none;
+      border-radius: 25px;
+      font-size: 1.1em;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-right: 15px;
+    }
+
+    .btn:hover {
+      background: #5a6fd8;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-secondary {
+      background: #6c757d;
+    }
+
+    .btn-secondary:hover {
+      background: #5a6268;
+    }
+
+    .actions {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .help-text {
+      font-size: 0.9em;
+      color: #6c757d;
+      margin-top: 5px;
+    }
+  </style>
 </head>
+
 <body>
-    <h1>Update Your Photo or Quote</h1>
-    {% with messages = get_flashed_messages(with_categories=true) %}
+  <div class="container">
+    <div class="header">
+      <h1>Update Your Profile</h1>
+      <div class="subtitle">Class of 2025 Year Book</div>
+    </div>
+
+    <div class="content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
       {% if messages %}
+      <div class="flash-messages">
         <ul>
-        {% for category, message in messages %}
+          {% for category, message in messages %}
           <li style="color: {% if category == 'success' %}green{% else %}red{% endif %};">{{ message }}</li>
-        {% endfor %}
+          {% endfor %}
         </ul>
+      </div>
       {% endif %}
-    {% endwith %}
-    <form method="POST" enctype="multipart/form-data">
-        <label for="usn">Your USN:</label>
-        <select name="usn" required>
+      {% endwith %}
+
+      <form method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+          <label for="usn">Your USN:</label>
+          <select name="usn" required>
+            <option value="">Select your USN</option>
             {% for u in usns %}
-                <option value="{{ u }}">{{ u }}</option>
+            <option value="{{ u }}">{{ u }}</option>
             {% endfor %}
-        </select><br><br>
-        <label for="quote">Quote (optional):</label><br>
-        <input type="text" name="quote" maxlength="200"><br><br>
-        <label for="photo">Upload Photo (optional):</label><br>
-        <input type="file" name="photo" accept="image/*"><br><br>
-        <button type="submit">Submit</button>
-    </form>
-    <a href="{{ url_for('album') }}">Back to Album</a>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="quote">Personal Quote (optional):</label>
+          <input type="text" name="quote" maxlength="200" placeholder="Share your favorite quote or message...">
+          <div class="help-text">Maximum 200 characters</div>
+        </div>
+
+        <div class="form-group">
+          <label for="photo">Upload New Photo (optional):</label>
+          <input type="file" name="photo" accept="image/*">
+          <div class="help-text">Accepted formats: JPG, PNG, GIF. Max size: 5MB</div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn">Update Profile</button>
+          <a href="{{ url_for('album') }}" class="btn btn-secondary">Back to Year Book</a>
+        </div>
+      </form>
+    </div>
+  </div>
 </body>
+
 </html>

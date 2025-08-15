@@ -28,7 +28,27 @@ def save_data(df):
 @app.route('/')
 def album():
     df = load_data()
-    return render_template('album.html', students=df.to_dict(orient='records'))
+    # Filter out students without photos or with empty ImagePath
+    students_with_photos = []
+    for student in df.to_dict(orient='records'):
+        if student.get('ImagePath') and student['ImagePath'].strip() and student['ImagePath'] != 'nan':
+            students_with_photos.append(student)
+    
+    # Pagination: 12 students per page (3 rows x 4 columns)
+    page = request.args.get('page', 1, type=int)
+    per_page = 12
+    total_students = len(students_with_photos)
+    total_pages = (total_students + per_page - 1) // per_page
+    
+    start_idx = (page - 1) * per_page
+    end_idx = start_idx + per_page
+    current_page_students = students_with_photos[start_idx:end_idx]
+    
+    return render_template('album.html', 
+                         students=current_page_students,
+                         current_page=page,
+                         total_pages=total_pages,
+                         total_students=total_students)
 
 @app.route('/update', methods=['GET', 'POST'])
 def update():
